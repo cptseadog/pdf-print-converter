@@ -1,0 +1,31 @@
+[project]
+name = "pdf-print-converter"
+version = "0.1.0"
+description = "Convert PDFs into rasterized US Letter copies for printing"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=11,<13",
+    "pypdfium2>=5.5,<6",
+    "reportlab>=4.4,<5",
+]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Printing",
+]
+
+[project.scripts]
+pdf-print-converter = "pdf_print_converter.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/cptseadog/pdf-print-converter"
+Issues = "https://github.com/cptseadog/pdf-print-converter/issues"
+
+[build-system]
+requires = ["uv_build>=0.12,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-include = ["tests/**"]
